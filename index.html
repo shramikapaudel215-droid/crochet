@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CrochetVerse</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        .logo {
+         width: 120px;   /* adjust to your needs */
+         height: auto;   /* keeps proportions */
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #d292cb 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        h1 {
+            color: white;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .tagline {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1.1em;
+        }
+
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .tab-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .tab-btn:hover, .tab-btn.active {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .product-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(45deg, #f0f0f0, #e0e0e0);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            font-size: 3em;
+            color: #666;
+        }
+
+        .product-name {
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .product-price {
+            font-size: 1.5em;
+            color: #e74c3c;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .product-description {
+            color: #666;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .stars {
+            color: #ffd700;
+            font-size: 1.2em;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-right: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(45deg, #36d1dc, #5b86e5);
+        }
+
+        .cart {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            gap: 15px;
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .cart-total {
+            font-size: 1.5em;
+            font-weight: bold;
+            text-align: right;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid #667eea;
+            color: #667eea;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: white;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .close:hover {
+            color: #333;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .reviews-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .review-item {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 4px solid #667eea;
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .review-author {
+            font-weight: bold;
+            color: #333;
+        }
+
+        .review-date {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #28a745;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            z-index: 1001;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        @media (max-width: 768px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-tabs {
+                flex-wrap: wrap;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+            
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            
+            <img style="border-radius: 50%;"src="Screenshot 2025-08-28 213727.png" alt="Site Logo" class="logo" >
+            <h1>
+             CrochetVerse</h1>
+            <p class="tagline">Handmade with love <a href="https://www.instagram.com/crochetverseee?utm_source=ig_web_button_share_sheet&igsh=MWp5N3Y3Mmg2Z3BzYQ=="> <img style="margin-top: -10px;height: 20px; width: 20px;" src="images/instagram-line.svg" alt=""></a></p>
+        </header>
+
+        <div class="nav-tabs">
+            <button class="tab-btn active" onclick="showTab('products')">Products</button>
+            <button class="tab-btn" onclick="showTab('cart')">Cart (<span id="cart-count">0</span>)</button>
+            <button class="tab-btn" onclick="showTab('reviews')">Reviews</button>
+        </div>
+
+        <!-- Products Tab -->
+        <div id="products" class="tab-content active">
+            <div class="products-grid" id="products-grid">
+                <!-- Products will be populated by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Cart Tab -->
+        <div id="cart" class="tab-content">
+            <div class="cart">
+                <h2>Shopping Cart</h2>
+                <div id="cart-items"></div>
+                <div class="cart-total" id="cart-total">Total: 0.00</div>
+                <button class="btn" onclick="checkout()" style="margin-top: 20px;">Proceed to Checkout</button>
+            </div>
+        </div>
+
+        <!-- Reviews Tab -->
+        <div id="reviews" class="tab-content">
+            <div class="reviews-section">
+                <h2>Customer Reviews</h2>
+                <button class="btn" onclick="openReviewModal()">Write a Review</button>
+                <div id="reviews-list" style="margin-top: 20px;">
+                    <!-- Reviews will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Review Modal -->
+    <div id="reviewModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeReviewModal()">&times;</span>
+            <h2>Write a Review</h2>
+            <form id="reviewForm">
+                <div class="form-group">
+                    <label for="reviewProduct">Product:</label>
+                    <select id="reviewProduct" required>
+                        <option value="">Select a product</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="reviewName">Your Name:</label>
+                    <input type="text" id="reviewName" required>
+                </div>
+                <div class="form-group">
+                    <label for="reviewRating">Rating:</label>
+                    <select id="reviewRating" required>
+                        <option value="5">⭐⭐⭐⭐⭐ (5 stars)</option>
+                        <option value="4">⭐⭐⭐⭐ (4 stars)</option>
+                        <option value="3">⭐⭐⭐ (3 stars)</option>
+                        <option value="2">⭐⭐ (2 stars)</option>
+                        <option value="1">⭐ (1 star)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="reviewComment">Review:</label>
+                    <textarea id="reviewComment" rows="5" required></textarea>
+                </div>
+                <button type="submit" class="btn">Submit Review</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkoutModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeCheckoutModal()">&times;</span>
+            <h2>Checkout</h2>
+            <form id="checkoutForm">
+                <div class="form-group">
+                    <label for="customerName">Full Name:</label>
+                    <input type="text" id="customerName" required>
+                </div>
+                <div class="form-group">
+                    <label for="customerEmail">Email:</label>
+                    <input type="email" id="customerEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="customerAddress">Address:</label>
+                    <textarea id="customerAddress" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="paymentMethod">Payment Method:</label>
+                    <select id="paymentMethod" required>
+                        <option value="">Select payment method</option>
+                        <option value="credit">Credit Card</option>
+                        <option value="paypal">PayPal</option>
+                        <option value="bank">Bank Transfer</option>
+                    </select>
+                </div>
+                <div id="order-summary" style="margin: 20px 0; padding: 15px; background: #f8f9fa; border-radius: 8px;"></div>
+                <button type="submit" class="btn">Place Order</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div id="notification" class="notification"></div>
+
+    <script>
+        // Sample products data
+        const products = [
+            {
+                id: 1,
+                name: "Bow Clip",
+                price: "NRS.200",
+                description: "Crochet bow clips are charming, handcrafted hair accessories made by crocheting yarn into a bow shape and attaching it to a durable clip, offering a unique, stylish, and often customizable option for adding a pop of color and texture to hairstyles for everyday wear, picnics, or as a thoughtful gift.",
+                image: "images/bow.jpg",
+                rating: 4.5,
+                reviews: []
+            },
+            {
+                id: 2,
+                name: "Phone Charm",
+                price: "NRS.300",
+                description: "A crochet phone charm is a decorative string of crocheted elements, such as hearts and bows are attached to a strong string or yarn, designed to hang from a phone or other personal items like bags and keychains. These charms add a personal, handcrafted touch and help prevent a phone from being dropped by keeping it attached to the user's wrist or bag.",
+                image: "images/phonecharms.jpg",
+                rating: 4.2,
+                reviews: []
+            },
+            {
+                id: 3,
+                name: "Forever Roses",
+                price: "NRS.250",
+                description: "A crochet rose is a decorative, handcrafted flower made by crocheting yarn into a specific pattern, often starting with a foundation chain and working in rows to create petal-like shapes. The crocheted piece is then rolled up and sewn together, or held with hot glue, to form the distinct spiral shape of a rose with layered petals.",
+                image: "images/rose.jpg",
+                rating: 4.8,
+                reviews: []
+            },
+            {
+                id: 4,
+                name: "Tulips",
+                price: "NRS.250",
+                description: "Crochet tulips are yarn-based, handmade artificial flowers created using crochet techniques, featuring colorful, decorative petals that can be shaped to mimic both blooming and budding flowers, often attached to a wire stem and used as gifts or home decorations. They are made by crocheting strips of yarn to form petals and leaves and then assembling them into a tulip shape, similar to a real flower's structure.",
+                image: "images/tulip.jpg",
+                rating: 4.3,
+                reviews: []
+            },
+            {
+                id: 5,
+                name: "Airpod Case",
+                price: "NRS.350",
+                description: "A crochet AirPod case is a handmade cover, typically crafted from soft yarn, designed to protect your AirPods charging case from scratches, dust, and minor bumps while adding a personalized and artisanal touch. These functional accessories often feature a secure loop or hole for easy attachment to a bag or keychain, a convenient opening for charging the AirPods without removal, and a snug fit to prevent slipping. They are a popular way to personalize tech accessories and express individual style.",
+                image: "images/airpodscase.jpg",
+                rating: 4.6,
+                reviews: []
+            },
+            {
+                id: 6,
+                name: "Clipy Clips",
+                price: "NRS.100",
+                description: "Crochet clips are a type of handmade hair accessory that uses crocheted fabric, often in floral or other decorative designs, to create stylish and comfortable hair clips. They are made by crocheting thread or yarn into various shapes and patterns, which are then attached to a clip mechanism to form a functional hair accessory that is soft, versatile, and suitable for different hair types and occasions.",
+                image: "images/clip.jpg",
+                rating: 4.4,
+                reviews: []
+            }
+        ];
+
+        let cart = [];
+        let reviews = [];
+
+        // Initialize the application
+        function init() {
+            loadProducts();
+            loadReviews();
+            updateCartUI();
+            populateProductSelect();
+        }
+
+        // Load products into the grid
+        function loadProducts() {
+            const productsGrid = document.getElementById('products-grid');
+            productsGrid.innerHTML = '';
+
+            products.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                productCard.innerHTML = `
+                    <div class="product-image"><img style="height:200px; width:200px;" src=${product.image}></div>
+                    <div class="product-name">${product.name}</div>
+                    <div class="product-price">${product.price}</div>
+                    <div class="product-description">${product.description}</div>
+                    <div class="rating">
+                        <span class="stars">${generateStars(product.rating)}</span>
+                        <span>(${product.rating}/5)</span>
+                    </div>
+                    <button class="btn" onclick="addToCart(${product.id})">Add to Cart</button>
+                    <button class="btn btn-secondary" onclick="quickReview(${product.id})">Quick Review</button>
+                `;
+                productsGrid.appendChild(productCard);
+            });
+        }
+
+        // Generate star rating display
+        function generateStars(rating) {
+            const fullStars = Math.floor(rating);
+            const hasHalfStar = rating % 1 !== 0;
+            let stars = '';
+            
+            for (let i = 0; i < fullStars; i++) {
+                stars += '⭐';
+            }
+            if (hasHalfStar) {
+                stars += '⭐';
+            }
+            
+            return stars;
+        }
+
+        // Add product to cart
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({...product, quantity: 1});
+            }
+
+            updateCartUI();
+            showNotification(`${product.name} added to cart!`);
+        }
+
+        // Remove from cart
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartUI();
+            showNotification('Item removed from cart');
+        }
+
+        // Update cart quantity
+        function updateQuantity(productId, newQuantity) {
+            if (newQuantity <= 0) {
+                removeFromCart(productId);
+                return;
+            }
+            
+            const item = cart.find(item => item.id === productId);
+            if (item) {
+                item.quantity = newQuantity;
+                updateCartUI();
+            }
+        }
+
+        // Update cart UI
+        function updateCartUI() {
+            const cartItems = document.getElementById('cart-items');
+            const cartTotal = document.getElementById('cart-total');
+            const cartCount = document.getElementById('cart-count');
+
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p style="text-align: center; color: #666; padding: 40px;">Your cart is empty</p>';
+                cartTotal.textContent = 'Total: NRS.0.00';
+                cartCount.textContent = '0';
+                return;
+            }
+
+            let total = 0;
+            let totalItems = 0;
+            cartItems.innerHTML = '';
+
+            cart.forEach(item => {
+                total += item.price * item.quantity;
+                totalItems += item.quantity;
+
+                const cartItem = document.createElement('div');
+                cartItem.className = 'cart-item';
+                cartItem.innerHTML = `
+                    
+                        <div>
+                            <div style="font-weight: bold;">${item.name}</div>
+                            <div style="color: #666;">${item.price} each</div>
+                        </div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <button class="btn" onclick="updateQuantity(${item.id}, ${item.quantity - 1})" style="padding: 5px 10px; font-size: 0.9em;">-</button>
+                        <span style="min-width: 30px; text-align: center; font-weight: bold;">${item.quantity}</span>
+                        <button class="btn" onclick="updateQuantity(${item.id}, ${item.quantity + 1})" style="padding: 5px 10px; font-size: 0.9em;">+</button>
+                        <button class="btn" onclick="removeFromCart(${item.id})" style="background: #e74c3c; padding: 5px 10px; font-size: 0.9em;">Remove</button>
+                    </div>
+                `;
+                cartItems.appendChild(cartItem);
+            });
+
+            cartTotal.textContent = `Total: ${total}`;
+            cartCount.textContent = totalItems.toString();
+        }
+
+        // Show tab
+        function showTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            // Show selected tab
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // Checkout process
+        function checkout() {
+            if (cart.length === 0) {
+                showNotification('Your cart is empty!', 'error');
+                return;
+            }
+
+            const orderSummary = document.getElementById('order-summary');
+            let total = 0;
+            let summaryHTML = '<h3>Order Summary:</h3>';
+            
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                summaryHTML += `<div style="display: flex; justify-content: space-between; margin: 5px 0;">
+                    <span>${item.name} (${item.quantity}x)</span>
+                    <span>${itemTotal.toFixed(2)}</span>
+                </div>`;
+            });
+            
+            summaryHTML += `<hr><div style="display: flex; justify-content: space-between; font-weight: bold; font-size: 1.2em;">
+                <span>Total:</span>
+                <span>$${total.toFixed(2)}</span>
+            </div>`;
+            
+            orderSummary.innerHTML = summaryHTML;
+            document.getElementById('checkoutModal').style.display = 'block';
+        }
+
+        // Close checkout modal
+        function closeCheckoutModal() {
+            document.getElementById('checkoutModal').style.display = 'none';
+        }
+
+        // Handle checkout form submission
+        document.getElementById('checkoutForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Simulate order processing
+            showNotification('Order placed successfully! Thank you for your purchase.');
+            cart = [];
+            updateCartUI();
+            closeCheckoutModal();
+            showTab('products');
+        });
+
+        // Review functions
+        function openReviewModal() {
+            document.getElementById('reviewModal').style.display = 'block';
+        }
+
+        function closeReviewModal() {
+            document.getElementById('reviewModal').style.display = 'none';
+        }
+
+        function quickReview(productId) {
+            openReviewModal();
+            document.getElementById('reviewProduct').value = productId;
+        }
+
+        function populateProductSelect() {
+            const select = document.getElementById('reviewProduct');
+            select.innerHTML = '<option value="">Select a product</option>';
+            products.forEach(product => {
+                select.innerHTML += `<option value="${product.id}">${product.name}</option>`;
+            });
+        }
+
+        // Handle review form submission
+        document.getElementById('reviewForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const productId = parseInt(document.getElementById('reviewProduct').value);
+            const name = document.getElementById('reviewName').value;
+            const rating = parseInt(document.getElementById('reviewRating').value);
+            const comment = document.getElementById('reviewComment').value;
+
+            const review = {
+                id: reviews.length + 1,
+                productId: productId,
+                productName: products.find(p => p.id === productId).name,
+                name: name,
+                rating: rating,
+                comment: comment,
+                date: new Date().toLocaleDateString()
+            };
+
+            reviews.push(review);
+            loadReviews();
+            closeReviewModal();
+            document.getElementById('reviewForm').reset();
+            showNotification('Review submitted successfully!');
+        });
+
+        // Load and display reviews
+        function loadReviews() {
+            const reviewsList = document.getElementById('reviews-list');
+            
+            if (reviews.length === 0) {
+                reviewsList.innerHTML = '<p style="text-align: center; color: #666; padding: 40px;">No reviews yet. Be the first to write a review!</p>';
+                return;
+            }
+
+            reviewsList.innerHTML = '';
+            reviews.forEach(review => {
+                const reviewItem = document.createElement('div');
+                reviewItem.className = 'review-item';
+                reviewItem.innerHTML = `
+                    <div class="review-header">
+                        <div>
+                            <div class="review-author">${review.name}</div>
+                            <div style="color: #666; font-size: 0.9em;">Product: ${review.productName}</div>
+                        </div>
+                        <div>
+                            <div class="stars">${generateStars(review.rating)}</div>
+                            <div class="review-date">${review.date}</div>
+                        </div>
+                    </div>
+                    <div style="margin-top: 10px; line-height: 1.5;">${review.comment}</div>
+                `;
+                reviewsList.appendChild(reviewItem);
+            });
+        }
+
+        // Show notification
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.style.background = type === 'success' ? '#28a745' : '#dc3545';
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Initialize the application when page loads
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
